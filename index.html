@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback Rating Board</title>
+<style>
+body{font-family:Arial;background:#f0f9ff;padding:25px}
+main{max-width:500px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,select,textarea,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+textarea{height:90px}
+button{background:#0369a1;color:white;border:0;cursor:pointer}
+.box{background:#e0f2fe;padding:15px;border-radius:8px}
+li{padding:12px;background:#f0f9ff;margin:9px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Feedback Rating Board</h1>
+<input id="name" placeholder="Your name">
+<select id="rating">
+<option value="5">5 - Excellent</option>
+<option value="4">4 - Very Good</option>
+<option value="3">3 - Good</option>
+<option value="2">2 - Fair</option>
+<option value="1">1 - Poor</option>
+</select>
+<textarea id="feedback" placeholder="Write your feedback..."></textarea>
+<button id="submit">Submit Feedback</button>
+<div class="box">
+<h3 id="average">Average Rating: 0</h3>
+<p id="count">Total Reviews: 0</p>
+</div>
+<h3>Recent Feedback</h3>
+<ul id="list"></ul>
+</main>
+<script>
+const nameInput=document.getElementById("name");
+const rating=document.getElementById("rating");
+const feedback=document.getElementById("feedback");
+const average=document.getElementById("average");
+const count=document.getElementById("count");
+const list=document.getElementById("list");
+
+let reviews=JSON.parse(localStorage.getItem("feedbackReviews")||"[]");
+
+function save(){
+localStorage.setItem("feedbackReviews",JSON.stringify(reviews));
+render();
+}
+function render(){
+list.innerHTML="";
+const total=reviews.reduce((sum,item)=>sum+item.rating,0);
+average.textContent="Average Rating: "+
+(reviews.length?(total/reviews.length).toFixed(1):"0")+" / 5";
+count.textContent="Total Reviews: "+reviews.length;
+
+reviews.slice().reverse().forEach(item=>{
+const li=document.createElement("li");
+const heading=document.createElement("strong");
+heading.textContent=item.name+" — "+item.rating+"/5";
+const paragraph=document.createElement("p");
+paragraph.textContent=item.feedback||"No written comment.";
+li.append(heading,paragraph);
+list.append(li);
+});
+}
+document.getElementById("submit").onclick=()=>{
+const name=nameInput.value.trim();
+const comment=feedback.value.trim();
+if(!name){
+alert("Enter your name.");
+return;
+}
+reviews.push({
+name:name,
+rating:Number(rating.value),
+feedback:comment
+});
+nameInput.value="";
+feedback.value="";
+save();
+};
+render();
+</script>
+</main>
+</body>
+</html>
