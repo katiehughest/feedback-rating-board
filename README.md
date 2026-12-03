@@ -10,3 +10,5 @@ A simple tool for collecting and displaying feedback ratings.
 
 ## Purpose
 To help users collect and review feedback.
+## Usage
+Collect user ratings and review feedback to understand different opinions.
