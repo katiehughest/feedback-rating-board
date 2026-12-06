@@ -14,3 +14,6 @@ To help users collect and review feedback.
 Collect user ratings and review feedback to understand different opinions.
 ## Project Goals
 Simplify the organization of feedback and ratings.
+## Key Benefits
+- Organized feedback records
+- Easier rating reviews
