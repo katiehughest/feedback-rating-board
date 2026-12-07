@@ -17,3 +17,5 @@ Simplify the organization of feedback and ratings.
 ## Key Benefits
 - Organized feedback records
 - Easier rating reviews
+## Future Improvements
+- Add average rating summaries.
