@@ -19,3 +19,5 @@ Simplify the organization of feedback and ratings.
 - Easier rating reviews
 ## Future Improvements
 - Add average rating summaries.
+## Usage Tips
+Keep feedback constructive and relevant.
