@@ -21,3 +21,5 @@ Simplify the organization of feedback and ratings.
 - Add average rating summaries.
 ## Usage Tips
 Keep feedback constructive and relevant.
+## Maintenance Notes
+Check rating validation and feedback formatting.
